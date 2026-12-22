@@ -1,6 +1,6 @@
 cabal-version:   3.0
 name:            oglyad
-version:         0.1.7.0
+version:         0.1.7.1
 synopsis:        repository metadata and health checker for Terra
 description:
   oglyad checks a terrapkg/packages checkout against Terra's published
@@ -22,7 +22,7 @@ extra-doc-files:
 
 -- the lower bounds are what EPEL 10 ships, which CI builds against. the upper
 -- bounds follow the PVP from the newest versions that have been built
-tested-with:     GHC ==9.6.6 || ==9.10.3
+tested-with:     GHC ==9.6.6 || ==9.10.3 || ==9.12.4
 
 source-repository head
   type:     git
@@ -43,11 +43,11 @@ common shared
     -Wincomplete-record-updates -Wredundant-constraints
 
   build-depends:
-    , base                 >=4.18 && <4.21
+    , base                 >=4.18 && <4.22
     , containers           >=0.6.7 && <0.8
     , deepseq              >=1.4.8 && <1.6
     , text                 >=2.0.2 && <2.2
-    , time                 >=1.12.2 && <1.13
+    , time                 >=1.12.2 && <1.15
 
 -- the modules shared by the binary and the test suite. there's deliberately
 -- no library: packaged with Fedora's ghc-rpm-macros, an internal library
